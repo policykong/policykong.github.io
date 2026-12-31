@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>농수산 정부지원 알리미 달력</title>
+<meta name="description" content="매일 아침 새로 올라오는 농·수산 보조사업 공고를 달력 한눈에. 날짜를 누르면 그날 마감·접수 공고만 골라 볼 수 있어요.">
+<meta name="theme-color" content="#186B38">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="농수산 정책콩">
+<meta property="og:title" content="농수산 정부지원 알리미 달력">
+<meta property="og:description" content="매일 아침 새로 올라오는 농·수산 보조사업 공고를 달력 한눈에. 날짜를 누르면 그날 마감·접수 공고만 골라 볼 수 있어요.">
+<meta property="og:url" content="https://policykong.github.io/">
+<meta property="og:image" content="https://policykong.github.io/kong-avatar.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="kong-avatar.png">
+<style>
+  :root {
+    --bg: #F4F7F4;
+    --card: #FFFFFF;
+    --ink: #111412;
+    --muted: #3A403C;
+    --line: #C2CEC5;
+    --green: #186B38;
+    --green-soft: #E0F2E6;
+    --butter: #FFF3B0;
+    --butter-border: #D9B226;
+    --sea: #0E5A8A;
+    --sea-soft: #DCEEF8;
+    --dryer: #C62828;
+    --dryer-soft: #FDE8E8;
+    --radius: 18px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121513;
+      --card: #1C211E;
+      --ink: #F5F7F5;
+      --muted: #C6D0C8;
+      --line: #3C4740;
+      --green: #45B86E;
+      --green-soft: rgba(69,184,110,0.20);
+      --butter: #3D3312;
+      --butter-border: #9E7F1C;
+      --sea: #5EB5EA;
+      --sea-soft: rgba(94,181,234,0.20);
+      --dryer: #F26464;
+      --dryer-soft: rgba(242,100,100,0.20);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); overflow-x: hidden; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 16px 12px 24px; }
+
+  header {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card); border: 2px solid var(--line);
+    border-radius: 20px; padding: 15px 16px; margin-bottom: 12px;
+  }
+  .avatar {
+    width: 62px; height: 62px; border-radius: 16px;
+    background: var(--butter); border: 2px solid var(--butter-border);
+    object-fit: contain; padding: 3px; flex-shrink: 0;
+  }
+  header h1 {
+    margin: 0; font-family: Jua, Pretendard, sans-serif;
+    font-size: 26px; font-weight: 400; letter-spacing: 0.01em; line-height: 1.18;
+    color: var(--ink);
+  }
+  header .sub {
+    margin: 4px 0 0; font-size: 15.5px; font-weight: 600;
+    color: var(--muted); line-height: 1.3;
+  }
+  .updated {
+    margin-left: auto; text-align: center; flex-shrink: 0;
+    background: var(--green-soft); color: var(--green);
+    border: 1.5px solid var(--green);
+    font-size: 13px; font-weight: 800; padding: 6px 11px; border-radius: 999px;
+    line-height: 1.25;
+  }
+
+  .banner {
+    background: var(--butter); border: 2px solid var(--butter-border);
+    border-radius: 16px; padding: 13px 15px; margin-bottom: 12px;
+    font-size: 15.5px; line-height: 1.5; color: #111412; font-weight: 600;
+  }
+  @media (prefers-color-scheme: dark) {
+    .banner { color: var(--ink); }
+  }
+  .banner strong { font-weight: 900; }
+  .gun-chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--dryer); color: #fff; font-weight: 900;
+    font-size: 12px; width: 19px; height: 19px; border-radius: 4px;
+    vertical-align: -2px; margin: 0 2px;
+  }
+
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin-bottom: 12px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    min-height: 46px; padding: 0 18px; border-radius: 999px;
+    border: 2px solid var(--line); background: var(--card); color: var(--ink);
+    font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--green); border-color: var(--green); color: #fff;
+  }
+  .chip[data-filter="dryer"][aria-pressed="true"] {
+    background: var(--dryer); border-color: var(--dryer); color: #fff;
+  }
+  .chip[data-filter="sea"][aria-pressed="true"] {
+    background: var(--sea); border-color: var(--sea); color: #fff;
+  }
+  .search {
+    flex: 1 1 200px; min-height: 46px; padding: 0 15px;
+    border-radius: 999px; border: 2px solid var(--line);
+    background: var(--card); color: var(--ink); font-size: 16px; font-weight: 600;
+    outline: none;
+  }
+  .search::placeholder { color: var(--muted); font-weight: 500; }
+
+  .card {
+    background: var(--card); border: 2px solid var(--line);
+    border-radius: var(--radius); padding: 15px; margin-bottom: 14px;
+  }
+  .month-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .month-title {
+    font-family: Jua, Pretendard, sans-serif; font-size: 24px; font-weight: 400; color: var(--ink);
+  }
+  .nav-btn {
+    min-width: 48px; min-height: 46px; border-radius: 12px;
+    border: 2px solid var(--line); background: var(--bg); color: var(--ink);
+    font-size: 20px; font-weight: 900; cursor: pointer;
+  }
+  .dow {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    text-align: center; font-size: 15px; font-weight: 800;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .dow span:first-child { color: var(--dryer); }
+  .dow span:last-child { color: var(--sea); }
+
+  .card {
+    background: var(--card); border: 2px solid var(--line);
+    border-radius: var(--radius); padding: 12px; margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .grid {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px;
+    width: 100%;
+  }
+  .cell {
+    min-width: 0; min-height: 60px; border-radius: 10px; border: 1.5px solid var(--line);
+    background: var(--bg); padding: 4px 2px; text-align: left;
+    cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+    position: relative; color: var(--ink); overflow: hidden;
+  }
+  .cell.empty { background: transparent; border-color: transparent; cursor: default; }
+  .cell.has { background: var(--green-soft); border: 2px solid var(--green); }
+  .cell.selected { outline: 2.5px solid var(--green); outline-offset: -1px; background: var(--butter); border-color: var(--butter-border); }
+  .cell .num { font-size: 14.5px; font-weight: 900; line-height: 1; padding-left: 2px; }
+  .cell.sun .num { color: var(--dryer); }
+  .cell.sat .num { color: var(--sea); }
+  .dots { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; margin-top: auto; min-width: 0; width: 100%; }
+  .dot-tag {
+    font-size: 10px; font-weight: 900; padding: 2px 3px; border-radius: 4px;
+    background: var(--green); color: #fff; max-width: 100%;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .dot-tag.sea { background: var(--sea); }
+  .gun-mark {
+    position: absolute; top: 3px; right: 3px;
+    background: var(--dryer); color: #fff; font-size: 10.5px; font-weight: 900;
+    width: 16px; height: 16px; border-radius: 4px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  .list-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin: 0 0 12px;
+  }
+  .list-head h2 {
+    margin: 0; font-family: Jua, Pretendard, sans-serif; font-size: 22px; font-weight: 400; color: var(--ink);
+  }
+  .count { font-size: 14.5px; color: var(--muted); font-weight: 800; }
+  .item {
+    border: 2px solid var(--line); border-radius: 16px;
+    padding: 15px 15px 14px; margin-bottom: 11px; background: var(--card);
+  }
+  .item:last-child { margin-bottom: 0; }
+  .item-top { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 7px; }
+  .badge {
+    font-size: 13px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+    background: var(--green); color: #fff;
+  }
+  .badge.sea { background: var(--sea); color: #fff; }
+  .badge.dryer { background: var(--dryer); color: #fff; }
+  .date-lbl { font-size: 14px; font-weight: 900; color: var(--dryer); margin-left: auto; }
+  .item-title { font-size: 17.5px; font-weight: 900; line-height: 1.4; margin: 0 0 6px; color: var(--ink); }
+  .item-sub { font-size: 15px; font-weight: 600; color: var(--muted); line-height: 1.5; margin: 0; }
+  .item-link {
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 11px; min-height: 46px; padding: 0 14px;
+    background: var(--green); color: #fff; border-radius: 12px;
+    font-size: 16px; font-weight: 800; text-decoration: none;
+  }
+  .empty-msg { text-align: center; padding: 28px 10px; color: var(--muted); font-size: 15.5px; font-weight: 700; }
+  .save-tip {
+    background: var(--green-soft); border: 2px solid var(--green);
+    border-radius: 16px; padding: 14px 15px; margin: 14px 0 10px;
+    font-size: 14.5px; line-height: 1.65; color: var(--ink); font-weight: 600;
+  }
+  .save-tip strong { color: var(--green); font-weight: 900; }
+  footer {
+    text-align: center; font-size: 13.5px; color: var(--muted); font-weight: 600;
+    line-height: 1.65; padding: 10px 6px 0;
+  }
+  footer a { color: var(--green); font-weight: 800; text-decoration: none; }
+  .follow {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--green-soft); border: 2px solid var(--green);
+    border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px;
+    color: var(--ink); text-decoration: none; min-height: 50px;
+    font-size: 15.5px; font-weight: 700; line-height: 1.45;
+  }
+  .follow strong { color: var(--green); font-weight: 900; margin-left: 4px; }
+  .follow .go { flex-shrink: 0; font-size: 15px; font-weight: 900; color: var(--green); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="avatar" src="kong-avatar.png" alt="정책콩">
+    <div>
+      <h1>농수산 정부지원 알리미 달력</h1>
+      <p class="sub">놓치면 아까운 농·수산 공고 한눈에!</p>
+    </div>
+    <div class="updated">12/31 기준<br>53건</div>
+  </header>
+
+  <div class="banner">
+    <strong>매일 아침</strong> 새 농·수산 보조사업 공고를 정리해 올립니다.<br>
+    날짜를 누르면 그날 마감·접수 공고만 쏙 골라 볼 수 있어요.
+  </div>
+
+  <a class="follow" href="https://www.instagram.com/policykong.note/" target="_blank" rel="noopener noreferrer">
+    <span>더 많은 농수산 관련 정보가 궁금하시다면<strong>정책콩 팔로우</strong></span>
+    <span class="go">인스타 →</span>
+  </a>
+
+  <div class="controls">
+    <div class="chips" role="group" aria-label="공고 필터">
+      <button class="chip" data-filter="all" aria-pressed="true">전체</button>
+      <button class="chip" data-filter="hot" aria-pressed="false">농업</button>
+      <button class="chip" data-filter="sea" aria-pressed="false">수산</button>
+    </div>
+    <input class="search" id="search" type="search" placeholder="지역·키워드 검색 (예: 김제, 제주)">
+  </div>
+
+  <section class="card" aria-label="월간 달력">
+    <div class="month-bar">
+      <button class="nav-btn" id="prevM" aria-label="이전 달">‹</button>
+      <div class="month-title" id="monthTitle">2027년 1월</div>
+      <button class="nav-btn" id="nextM" aria-label="다음 달">›</button>
+    </div>
+    <div class="dow">
+      <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+    </div>
+    <div class="grid" id="calGrid"></div>
+  </section>
+
+  <section class="card" aria-label="공고 목록">
+    <div class="list-head">
+      <h2 id="listTitle">전체 공고</h2>
+      <span class="count" id="listCount"></span>
+    </div>
+    <div id="listBody">
+    <article class="item" data-idx="0" data-date="2026-12-04" data-kind="hot" data-dryer="1"><div class="item-top"><span class="badge">농업</span><span class="badge">예산</span><span class="date-lbl">2026-12-04</span></div><h3 class="item-title">[마감] 충남 예산군 벼 곡물건조기</h3><p class="item-sub">예산군 · 2026.12.04 마감 참고</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.bizinfo.go.kr/">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="1" data-date="2026-12-10" data-kind="sea" data-dryer="0"><div class="item-top"><span class="badge sea">수산</span><span class="badge">여수</span><span class="date-lbl">2026-12-10</span></div><h3 class="item-title">[마감] 전남광주 여수시 농식품 가공</h3><p class="item-sub">여수시 · 2026.12.10 마감 참고</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.bizinfo.go.kr/">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="2" data-date="2026-12-11" data-kind="hot" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">진도</span><span class="date-lbl">2026-12-11</span></div><h3 class="item-title">[마감] 전남광주 진도군 원예특작</h3><p class="item-sub">진도군 · 2026.12.11 마감 참고</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.bizinfo.go.kr/">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="3" data-date="2026-12-18" data-kind="sea" data-dryer="0"><div class="item-top"><span class="badge sea">수산</span><span class="badge">신안</span><span class="date-lbl">2026-12-18</span></div><h3 class="item-title">[마감] 전남광주 신안군 1차 해양수산</h3><p class="item-sub">신안군 · 2026.12.18 마감 참고</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.bizinfo.go.kr/">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="4" data-date="2026-12-30" data-kind="sea" data-dryer="0"><div class="item-top"><span class="badge sea">수산</span><span class="badge">제주수산</span><span class="date-lbl">2026-12-30</span></div><h3 class="item-title">제주도 어업기반정비사업(양식어장 자동화시설·장비) 마감</h3><p class="item-sub">보조금 최대 2,400만 원(지방비 80%) · 12/11~12/30 · 제주도 수산정책과 방문 · 064-710-3233</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.beaconoi.io/programs/%EC%9E%90%EA%B8%88-%EC%A0%9C%EC%A3%BC-2027%EB%85%84-%EC%96%B4%EC%97%85%EA%B8%B0%EB%B0%98%EC%A0%95%EB%B9%84%EC%82%AC%EC%97%85-%EC%96%91%EC%8B%9D%EC%96%B4%EC%9E%A5%EC%9E%90%EB%8F%99%ED%99%94%EC%8B%9C%EC%84%A4%EC%9E%A5%EB%B9%84%EC%A7%80%EC%9B%90-%EB%8C%80%EC%83%81%EC%9E%90-%EB%AA%A8-19bfb5f3">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="5" data-date="2026-12-31" data-kind="sea" data-dryer="0"><div class="item-top"><span class="badge sea">수산</span><span class="badge">여수융자</span><span class="date-lbl">2026-12-31</span></div><h3 class="item-title">전남 여수시 농어촌진흥기금 융자(저온저장고·식품가공) 마감</h3><p class="item-sub">전남권역 500억(한도 10억) · 12/24~12/31 · 유통시설팀 061-659-4515</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://m.yeosu.go.kr/agr/notice/agr_notice?idx=586510&amp;mode=view">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="6" data-date="2027-01-05" data-kind="hot" data-dryer="1"><div class="item-top"><span class="badge">농업</span><span class="badge">고창</span><span class="date-lbl">2027-01-05</span></div><h3 class="item-title">전북 고창군 인삼·특용작물 유통시설(건조기 포함) 마감</h3><p class="item-sub">신규 20억/개소(국30·지40·자30)·보완 3억/개소 · 읍면별 상이(아산 1/5~본청 1/14) · 본청 063-560-2532</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&amp;dataSid=840896&amp;menuCd=DOM_000000107003000000">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="7" data-date="2027-01-05" data-kind="hot" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">부여</span><span class="date-lbl">2027-01-05</span></div><h3 class="item-title">충남 부여군 인삼특용작물유통시설지원 마감</h3><p class="item-sub">신규 20억/개소(국30·지40·자30)·보완 3억/개소 · ~1/5 · 농업정책과 원예특작팀 041-830-2114</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.buyeo.go.kr/prog/gosiAncmt/gosi/kor/sub01_02_01/view.do?mngNo=2488650">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="8" data-date="2027-01-05" data-kind="sea" data-dryer="0"><div class="item-top"><span class="badge sea">수산</span><span class="badge">장흥해양</span><span class="date-lbl">2027-01-05</span></div><h3 class="item-title">전남 장흥군 2027년 해양수산사업(44개 분야·151억) 마감</h3><p class="item-sub">가공유통 포함 · 12/7~1/5 · 읍면 행정복지센터 방문 접수</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://koaftv.tistory.com/1257">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="9" data-date="2027-01-06" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">전략작물</span><span class="date-lbl">2027-01-06</span></div><h3 class="item-title">농식품부 전략작물 관련 공모·접수 일정</h3><p class="item-sub">업체당 5천만~5억 · 국고 가루쌀 80%·밀 50% · ~1/6 12:00 · 061-931-0777</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.at.or.kr/article/apko364000/view.action?articleId=53693">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="10" data-date="2027-01-06" data-kind="hot" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">장수특작</span><span class="date-lbl">2027-01-06</span></div><h3 class="item-title">전북 장수군 인삼·특용작물 유통시설 지원사업 마감</h3><p class="item-sub">신규 20억/개소(국30·지40·자30)·보완 3억/개소 · 12/21~1/6 · 계남면 063-350-1474</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.jangsu.go.kr/town/board/view.jangsu?boardId=BBS_0000025&amp;dataSid=580842&amp;paging=ok&amp;startPage=3">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="11" data-date="2027-01-08" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">곡성</span><span class="date-lbl">2027-01-08</span></div><h3 class="item-title">전남 곡성군 원예·과수·특작 자체사업 마감</h3><p class="item-sub">7개 사업 총 10.78억(군비 50% 위주) · 12/21~1/8 · 읍면 산업팀</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://gokseong.go.kr/kr/board/view.do?bbsId=BBS_000000000000150&amp;menuNo=102001001000&amp;nttId=115394">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="12" data-date="2027-01-08" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">기능성</span><span class="date-lbl">2027-01-08</span></div><h3 class="item-title">식품 기능성평가 지원사업 마감</h3><p class="item-sub">단계별 연 4천만~1.2억(국고 40~50%) · 12/14~1/8 · 이메일 접수 · 063-219-9523</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.bizinfo.go.kr/">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="13" data-date="2027-01-11" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">괴산</span><span class="date-lbl">2027-01-11</span></div><h3 class="item-title">충북 괴산군 새기술보급 시범사업 접수 시작</h3><p class="item-sub">총 23.59억(23개 사업·96개소) · 1/11~1/29 · 사전교육 필수 · 043-830-2731~6</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://eminwon.goesan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=31524&amp;subCheck=Y">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="14" data-date="2027-01-14" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">공동영농</span><span class="date-lbl">2027-01-14</span></div><h3 class="item-title">공동영농 지원사업 접수 마감</h3><p class="item-sub">개소당 30억(국50·지40·자10) · 12/31~1/14 · 50ha·25인 이상 법인/농협</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.jangsu.go.kr/town/board/view.jangsu?boardId=BBS_0000025&amp;dataSid=580723&amp;paging=ok&amp;startPage=1">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="15" data-date="2027-01-15" data-kind="hot" data-dryer="1"><div class="item-top"><span class="badge">농업</span><span class="badge">산청</span><span class="date-lbl">2027-01-15</span></div><h3 class="item-title">경남 산청군 농산물 건조기·저온저장고 지원 마감</h3><p class="item-sub">총 약 10억·보조 50% 최대 500만(법인 제외·목록집 필수) · 12/18~1/15 18:00 · 읍면 접수 · 055-970-6000</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128465">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="16" data-date="2027-01-15" data-kind="hot" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">장수</span><span class="date-lbl">2027-01-15</span></div><h3 class="item-title">전북 장수군 농가 맞춤형 농기계 지원 마감</h3><p class="item-sub">대당 최대 1,000만 원 · 12/16~1/15 · 읍면 산업팀 접수 · 063-350-2842</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://eminwon.jangsu.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=33497&amp;subCheck=Y">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="17" data-date="2027-01-15" data-kind="hot" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">진주유통</span><span class="date-lbl">2027-01-15</span></div><h3 class="item-title">경남 진주시 농산물 유통분야 지원사업(11개) 마감</h3><p class="item-sub">총 103.79억(유통활성화 최대 2억·시비 50%) · 12/28~1/15 · 방문/보탬e · 055-749-5621</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://jagm.kr/notices/bf1b0673-0d78-4dde-a8f3-1556f8218029">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="18" data-date="2027-01-15" data-kind="hot" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">의성</span><span class="date-lbl">2027-01-15</span></div><h3 class="item-title">경북 의성군 · 2027년 농기계 보조사업 통합접수(11개) 마감</h3><p class="item-sub">12/28~1/15 · 농업기계목록집 기준 · 읍면사무소 방문 · 농업정책과 054-830-6114</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://usc.go.kr/ko/page.do?board_code=&amp;cmd=2&amp;mnu_uid=157&amp;not_ancmt_mgt_no=41329&amp;pageNo=1&amp;srchColumn=&amp;srchDept=&amp;srchEDate=&amp;srchKwd=&amp;srchSDate=">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="19" data-date="2027-01-15" data-kind="hot" data-dryer="1"><div class="item-top"><span class="badge">농업</span><span class="badge">화성</span><span class="date-lbl">2027-01-15</span></div><h3 class="item-title">경기 화성시 · 2027년 농업지원사업(시비) 원예농산물 시설장비 마감</h3><p class="item-sub">고추건조기 300만/대(보조 150만)·저온저장고 900만/대 · ~1/15 · 농업정책과 031-5189-1857</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://eminwon.hscity.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=154081&amp;subCheck=Y">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="20" data-date="2027-01-16" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">안성</span><span class="date-lbl">2027-01-16</span></div><h3 class="item-title">경기 안성시 농촌지도 시범사업 접수 시작</h3><p class="item-sub">총 12.04억(25개 사업·29개소·보조 80% 위주) · 1/16~2/1 · 031-678-3050</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.anseong.go.kr/farm/bbs/view.do?bIdx=203783&amp;mId=0404010000&amp;ptIdx=16">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="21" data-date="2027-01-18" data-kind="hot" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">춘천</span><span class="date-lbl">2027-01-18</span></div><h3 class="item-title">강원 춘천시 · 2027년 농업인 가공사업장 시설장비 개선사업 마감</h3><p class="item-sub">12/29~1/18 · HACCP 대상 품목 우선 · 춘천시농기센터 농업지원과 농촌자원팀 방문/등기 033-250-3768</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://eminwon.chuncheon.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=77611&amp;subCheck=Y">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="22" data-date="2027-01-19" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">공주</span><span class="date-lbl">2027-01-19</span></div><h3 class="item-title">충남 공주시(기존납품) 농촌진흥 시범사업 마감</h3><p class="item-sub">총 4.24억(14개 사업·31개소·보조 3.12억) · 12/16~1/19 · 041-840-3503</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.gongju.go.kr/prog/saeolGosi/GOSI_03/sub04_03_03/view.do?notAncmtMgtNo=61324">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="23" data-date="2027-01-19" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">여수시범</span><span class="date-lbl">2027-01-19</span></div><h3 class="item-title">전남 여수시 농업기술보급 시범사업(20종·12.32억) 마감</h3><p class="item-sub">총 12.32억(20종·43개소) · 1/5~1/19 · 국비사업 사전교육 필수 · 061-659-4494</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.yeosu.go.kr/agr/notice/agr_notice?idx=586018&amp;mode=view">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="24" data-date="2027-01-20" data-kind="sea" data-dryer="0"><div class="item-top"><span class="badge sea">수산</span><span class="badge">거제</span><span class="date-lbl">2027-01-20</span></div><h3 class="item-title">경남 거제시 2027년 해양수산사업 마감</h3><p class="item-sub">총 152.6억(37개 사업) · 에너지절감장비 보조 60%(30억)·히트펌프 80% · 12/21~1/20 · 055-639-4271</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128460">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="25" data-date="2027-01-20" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">용인</span><span class="date-lbl">2027-01-20</span></div><h3 class="item-title">경기 용인시 시범사업(농산물가공 포함) 마감</h3><p class="item-sub">약 25.55억(32개 사업·52개소) · 12/21~1/20 · 사전교육 필수 · 031-6193-1011</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1191&amp;q_bbscttSn=20261219143727114">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="26" data-date="2027-01-21" data-kind="hot" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">해남</span><span class="date-lbl">2027-01-21</span></div><h3 class="item-title">전남 해남군 · 2027년 농촌자원분야(가공·치유) 시범사업 마감</h3><p class="item-sub">1/4~1/21 · 가공업체·농업회사법인·창업(예정)자 · 해남군농기센터 방문/이메일(jnnnnni@korea.kr)</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.haenam.go.kr/atc/planweb/board/view.9is?boardUid=18e3368f7937254b017959027c0f1f53&amp;contentUid=&amp;dataUid=18e3368f5d542987015d63ee65c202ff&amp;layoutUid=&amp;nowPageNum=1&amp;nttId=126751&amp;pBoardId=BBSMSTR_000000000194">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="27" data-date="2027-01-22" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">구미</span><span class="date-lbl">2027-01-22</span></div><h3 class="item-title">경북 구미시 농업기술센터 시범사업 마감</h3><p class="item-sub">1/8~1/22 18:00 · 읍면동 상담소 방문 · 054-480-4212 (금액은 첨부 확인)</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.gumi.go.kr/portal/saeol/gosi/view.do?mid=0401040000&amp;notAncmtMgtNo=75619">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="28" data-date="2027-01-22" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">군산</span><span class="date-lbl">2027-01-22</span></div><h3 class="item-title">전북 군산시 스마트원예분야 자체사업(6개·14.66억) 마감</h3><p class="item-sub">시비 50%/자부담 50% · 12/24~1/22 · 스마트원예계 063-454-2854</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://eminwon.gunsan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=74852&amp;subCheck=Y">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="29" data-date="2027-01-22" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">장성보조</span><span class="date-lbl">2027-01-22</span></div><h3 class="item-title">전남 장성군(기존실적) 농업기술센터 보조사업(28개·가공 포함) 마감</h3><p class="item-sub">보조 30.67억 원(28개 사업) · 12/23~1/22 · 농기센터 소관팀 061-390-8459</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://koreanews.kr/post/t12840_gosi:30045">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="30" data-date="2027-01-22" data-kind="hot" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">냉매</span><span class="date-lbl">2027-01-22</span></div><h3 class="item-title">기후에너지환경부 친환경 냉매사용기기 교체 마감</h3><p class="item-sub">중소 70%·중견 50%·기기별 최대 10억(예산 200억) · 12/21~1/22 18:00 · 1833-7134</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.keco.or.kr/web/lay1/bbs/S1T10C108/A/18/view.do?article_seq=101171">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="31" data-date="2027-01-22" data-kind="hot" data-dryer="1"><div class="item-top"><span class="badge">농업</span><span class="badge">장수건조</span><span class="date-lbl">2027-01-22</span></div><h3 class="item-title">전북 장수군 과수원예 자체보조(농산물건조기·저온저장고) 마감</h3><p class="item-sub">건조기 300만/대 · 12/28~1/22 · 천천면 063-350-1421</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.jangsu.go.kr/town/board/view.jangsu?boardId=BBS_0000025&amp;dataSid=580924&amp;paging=ok&amp;startPage=1">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="32" data-date="2027-01-22" data-kind="hot" data-dryer="1"><div class="item-top"><span class="badge">농업</span><span class="badge">곡성농기계</span><span class="date-lbl">2027-01-22</span></div><h3 class="item-title">전남 곡성군 · 2027년 농업기계 지원사업(곡물건조기 포함) 마감</h3><p class="item-sub">곡물건조기 구입비 50%·한도 700만(공동이용 희망 농가) · 12/28~1/22 · 읍면 산업팀 · 061-363-2011</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.gokseong.go.kr/kr/board/view.do?bbsId=BBS_000000000000150&amp;menuNo=102001001000&amp;nttId=115562">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="33" data-date="2027-01-22" data-kind="hot" data-dryer="1"><div class="item-top"><span class="badge">농업</span><span class="badge">고창농기계</span><span class="date-lbl">2027-01-22</span></div><h3 class="item-title">전북 고창군 · 2027년 중소형농기계 지원사업(고추건조기 포함) 마감</h3><p class="item-sub">목록집 중소형농기계 50% 보조 · 고추건조기는 관내 1,000㎡↑ 고추농가 · ~1/22 · 무장면 063-560-8217</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000062&amp;dataSid=841378&amp;paging=ok&amp;startPage=1">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="34" data-date="2027-01-25" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">부안</span><span class="date-lbl">2027-01-25</span></div><h3 class="item-title">전북 부안군 농업기술센터 농촌지도사업 마감</h3><p class="item-sub">총 30.73억(31개 사업·31개소·168대) · 12/24~1/25 18:00 · 063-580-3835</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&amp;dataSid=373784&amp;menuCd=DOM_000000906001000000&amp;paging=ok&amp;startPage=1">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="35" data-date="2027-01-25" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">임실시범</span><span class="date-lbl">2027-01-25</span></div><h3 class="item-title">전북 임실군 농업기술센터 시범사업(41개) 마감</h3><p class="item-sub">총 32.55억 원(41개 사업) · 1/4~1/25 17:00 · 사전교육 필수 · 063-640-5014</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://eminwon.imsil.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=33704&amp;subCheck=Y">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="36" data-date="2027-01-28" data-kind="sea" data-dryer="0"><div class="item-top"><span class="badge sea">수산</span><span class="badge">고성수산</span><span class="date-lbl">2027-01-28</span></div><h3 class="item-title">🐟 경남 고성군 · 2027·2028년 해양수산사업 신청 공고 마감</h3><p class="item-sub">고성군 공고 제2026-2340호 · 12/29~1/28 · 고성군청 해양수산과 방문(남별관 1층) · 세부 37개 사업은 첨부 hwpx 확인(공식 링크 확인 대기)</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://goseongnews.kr/notice.aspx?id=330">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="37" data-date="2027-01-29" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">괴산</span><span class="date-lbl">2027-01-29</span></div><h3 class="item-title">충북 괴산군 새기술보급 시범사업 접수 마감</h3><p class="item-sub">총 23.59억(23개 사업·96개소) · 1/11~1/29 · 사전교육 필수 · 043-830-2731~6</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://eminwon.goesan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=31524&amp;subCheck=Y">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="38" data-date="2027-01-29" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">충주시범</span><span class="date-lbl">2027-01-29</span></div><h3 class="item-title">충북 충주시 농업기술보급 시범사업 마감</h3><p class="item-sub">팀별 합산 48.08억(47개 사업·82개소) · 12/28~1/29 · 1인 1사업 · 043-850-3562</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.chungju.go.kr/cja/selectBbsNttView.do?bbsNo=130&amp;integrDeptCode=&amp;key=1059&amp;nttNo=328929&amp;pageIndex=1&amp;searchCnd=all&amp;searchCtgry=&amp;searchKrwd=">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="39" data-date="2027-01-29" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">홍천</span><span class="date-lbl">2027-01-29</span></div><h3 class="item-title">강원 홍천군 농업기술센터 주요사업(53개) 마감</h3><p class="item-sub">총 75.44억(53개 사업·자부담 포함) · 1/4~1/29 · 방문·이메일 · 033-430-4152</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.hongcheon.go.kr/www/selectEminwonView.do?key=278&amp;not_ancmt_mgt_no=56693&amp;ofr_pageSize=10&amp;pageIndex=1&amp;pageUnit=10&amp;searchCnd=all">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="40" data-date="2027-01-29" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">진천</span><span class="date-lbl">2027-01-29</span></div><h3 class="item-title">충북 진천군 농촌진흥 시범사업(27개·18.46억) 마감</h3><p class="item-sub">총 18.46억(27개 사업·43개소) · 1/11~1/29 · 043-539-7511~4</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://koreanews.kr/post/saeol_43750:47035">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="41" data-date="2027-01-29" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">제주</span><span class="date-lbl">2027-01-29</span></div><h3 class="item-title">제주도 · 2027년 농업기술보급 시범사업(43개) 마감</h3><p class="item-sub">1/4~1/29 18:00 · 관할 농기센터 방문·우편 · 제주도 농업기술원 기술지원조정과 064-760-7532</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://agri.jeju.go.kr/agri/index.htm">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="42" data-date="2027-01-29" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">안동</span><span class="date-lbl">2027-01-29</span></div><h3 class="item-title">경북 안동시 · 2027년 농촌진흥 시범사업 마감</h3><p class="item-sub">1/4~1/29 · 읍면동 농업인상담소 방문 · 안동시농기센터 영농지원과 054-840-5612</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.andong.go.kr/portal/saeol/gosi/view.do?isLinkage=Y&amp;mId=0401020100&amp;notAncmtMgtNo=66219">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="43" data-date="2027-01-29" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">금산</span><span class="date-lbl">2027-01-29</span></div><h3 class="item-title">충남 금산군 · 2027년 농업기술보급 시범사업 마감</h3><p class="item-sub">1/4~1/29 · 금산군농기센터 기술지원과 방문 제출</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.geumsan.go.kr/nongup/html/sub05/0501.html?GotoPage=1&amp;code=nongup_0501&amp;group_at=nongup_0501&amp;menu_dvs_cd=0501&amp;mode=V&amp;no=2acfc0848e056816da0eef48f887f344&amp;site_dvs_cd=nongup">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="44" data-date="2027-01-29" data-kind="sea" data-dryer="0"><div class="item-top"><span class="badge sea">수산</span><span class="badge">사하수산</span><span class="date-lbl">2027-01-29</span></div><h3 class="item-title">🐟 부산 사하구 · 2026년 2차 수산식품 가공설비 지원사업 사업자 모집 마감</h3><p class="item-sub">수산가공품 생산 개인·법인(대기업 제외·자본금 자부담 이상) · 12/31~1/29 · 해양수산과 방문 051-220-4492</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://eminwon.saha.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=46998&amp;subCheck=Y">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="45" data-date="2027-01-31" data-kind="hot" data-dryer="1"><div class="item-top"><span class="badge">농업</span><span class="badge">합천(미정)</span><span class="date-lbl">2027-01-31</span></div><h3 class="item-title">[마감미정] 경남 합천군 농업기계화 맞춤형 지원(건조기 포함)</h3><p class="item-sub">보조 50%(소형500만/중형·시설 1,500~2,000만) · 목록집 등재 기종·고정형은 본인 토지 필요 · 2026.12~2027.1 · 055-930-4763</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://korea4u.kr/benefit/548000000106/">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="46" data-date="2027-02-01" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">안성</span><span class="date-lbl">2027-02-01</span></div><h3 class="item-title">경기 안성시 농촌지도 시범사업 접수 마감</h3><p class="item-sub">총 12.04억(25개 사업·29개소·보조 80% 위주) · 1/16~2/1 · 031-678-3050</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.anseong.go.kr/farm/bbs/view.do?bIdx=203783&amp;mId=0404010000&amp;ptIdx=16">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="47" data-date="2027-02-05" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">김제</span><span class="date-lbl">2027-02-05</span></div><h3 class="item-title">전북 김제시 · 2027년 농촌지원분야 시범사업(9개) 마감</h3><p class="item-sub">1/22~2/5 · 국고보조 사전교육 2시간 필수 · 김제 농기센터 2층 농촌지원과 063-540-4504</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.gimje.go.kr/agro/board/view.gimje?boardId=BBS_0000044&amp;dataSid=379458&amp;menuCd=DOM_000000903002000000&amp;paging=ok&amp;startPage=1">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="48" data-date="2027-02-05" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">김제</span><span class="date-lbl">2027-02-05</span></div><h3 class="item-title">전북 김제시 · 2027년 기술보급과 신기술 보급 시범사업(18개) 마감</h3><p class="item-sub">1/22~2/5 · 김제 농기센터 3층 기술보급과(특화작목 063-540-4338/4539 · 과수 4535)</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.gimje.go.kr/agro/board/view.gimje?boardId=BBS_0000044&amp;dataSid=379473&amp;menuCd=DOM_000000903002000000&amp;paging=ok&amp;startPage=1">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="49" data-date="2027-02-05" data-kind="sea" data-dryer="0"><div class="item-top"><span class="badge sea">수산</span><span class="badge">남해수산</span><span class="date-lbl">2027-02-05</span></div><h3 class="item-title">🐟 경남 남해군 · 2028년 해양수산사업 및 2027년 추가선정분(37개 사업) 마감</h3><p class="item-sub">1/4~2/5 · 수협·어촌계·영어조합법인·어업인 · 남해군 해양발전과·수산자원과 (공식 URL 확인 대기)</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://newspim.com/news/view/20261229000648">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="50" data-date="2027-02-10" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">양평</span><span class="date-lbl">2027-02-10</span></div><h3 class="item-title">경기 양평군 농촌지도 시범사업(22개·28.19억, 가공 포함) 마감</h3><p class="item-sub">1/25~2/10 · 농기센터 농업경영과 031-770-3575</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.yp21.go.kr/ypatc/selectBbsNttList.do?bbsNo=370&amp;key=3466">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="51" data-date="2027-02-10" data-kind="std" data-dryer="0"><div class="item-top"><span class="badge">농업</span><span class="badge">강화</span><span class="date-lbl">2027-02-10</span></div><h3 class="item-title">인천 강화군 · 2027년 농업기술보급 시범(지원)사업 마감</h3><p class="item-sub">1/27~2/10 · 강화군농기센터 기술지원과 032-930-4150·4160·4180 (교동·삼산 상담소)</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://www.ganghwa.go.kr/agriculture/bbs/bbsMsgDetail.do?bcd=farm_notice&amp;msg_seq=1052">공고 원문 보기 →</a></article>
+    <article class="item" data-idx="52" data-date="2027-02-19" data-kind="hot" data-dryer="1"><div class="item-top"><span class="badge">농업</span><span class="badge">달성마늘</span><span class="date-lbl">2027-02-19</span></div><h3 class="item-title">대구 달성군 · 2027년 마늘 저비용 가변형 건조시스템(송풍식 마늘건조기) 공모 마감</h3><p class="item-sub">25개소·개소 200만(보조 50%·100만) · ~2/19 18:00 · 10a↑ 마늘농가 · 농촌지도과 원예기술팀 053-668-3253</p><a class="item-link" target="_blank" rel="noopener noreferrer" href="https://eminwon.dalseong.daegu.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=55226&amp;subCheck=Y">공고 원문 보기 →</a></article>
+    <div class="empty-msg" id="emptyMsg" style="display:none">조건에 맞는 공고가 없어요. 다른 달이나 필터를 눌러 보세요!</div>
+    </div>
+  </section>
+
+  <div class="save-tip">
+    <strong>📌 저장해 두고 편하게 보는 법</strong><br>
+    · <strong>갤럭시(삼성):</strong> 인터넷으로 열기 → 오른쪽 아래 <strong>≡</strong>(또는 위 <strong>⋮</strong>) → <strong>현재 페이지 추가 → 홈 화면</strong> → <strong>추가</strong><br>
+    · <strong>아이폰(사파리):</strong> 아래 가운데 <strong>공유(네모+위 화살표)</strong> → <strong>홈 화면에 추가</strong> → 오른쪽 위 <strong>추가</strong><br>
+    · <strong>제일 쉬운 법(카톡):</strong> 링크를 <strong>나와의 채팅</strong>에 붙여 두고 필요할 때 톡 누르면, <strong>매일 아침 업뎃된 최신 달력</strong>이 바로 열려요!
+  </div>
+
+  <footer>
+    본 달력은 지자체·공공기관 공개 공고를 정리한 참고용 안내입니다.<br>
+    지자체별 기준이 상이하니 반드시 해당 지역 센터·지자체 공고 원문과 담당자에게 문의·확인하세요.<br>
+    새 공고 소식: <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/policykong.note/">인스타 @policykong.note</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@policykong">유튜브 @policykong</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const EVENTS = [{"date": "2026-12-04", "tag": "예산", "kind": "hot", "title": "[마감] 충남 예산군 벼 곡물건조기", "sub": "예산군 · 2026.12.04 마감 참고", "url": "https://www.bizinfo.go.kr/", "dryer": true}, {"date": "2026-12-10", "tag": "여수", "kind": "sea", "title": "[마감] 전남광주 여수시 농식품 가공", "sub": "여수시 · 2026.12.10 마감 참고", "url": "https://www.bizinfo.go.kr/", "dryer": false}, {"date": "2026-12-11", "tag": "진도", "kind": "hot", "title": "[마감] 전남광주 진도군 원예특작", "sub": "진도군 · 2026.12.11 마감 참고", "url": "https://www.bizinfo.go.kr/", "dryer": false}, {"date": "2026-12-18", "tag": "신안", "kind": "sea", "title": "[마감] 전남광주 신안군 1차 해양수산", "sub": "신안군 · 2026.12.18 마감 참고", "url": "https://www.bizinfo.go.kr/", "dryer": false}, {"date": "2026-12-30", "tag": "제주수산", "kind": "sea", "title": "제주도 어업기반정비사업(양식어장 자동화시설·장비) 마감", "sub": "보조금 최대 2,400만 원(지방비 80%) · 12/11~12/30 · 제주도 수산정책과 방문 · 064-710-3233", "url": "https://www.beaconoi.io/programs/%EC%9E%90%EA%B8%88-%EC%A0%9C%EC%A3%BC-2027%EB%85%84-%EC%96%B4%EC%97%85%EA%B8%B0%EB%B0%98%EC%A0%95%EB%B9%84%EC%82%AC%EC%97%85-%EC%96%91%EC%8B%9D%EC%96%B4%EC%9E%A5%EC%9E%90%EB%8F%99%ED%99%94%EC%8B%9C%EC%84%A4%EC%9E%A5%EB%B9%84%EC%A7%80%EC%9B%90-%EB%8C%80%EC%83%81%EC%9E%90-%EB%AA%A8-19bfb5f3", "dryer": false}, {"date": "2026-12-31", "tag": "여수융자", "kind": "sea", "title": "전남 여수시 농어촌진흥기금 융자(저온저장고·식품가공) 마감", "sub": "전남권역 500억(한도 10억) · 12/24~12/31 · 유통시설팀 061-659-4515", "url": "https://m.yeosu.go.kr/agr/notice/agr_notice?idx=586510&mode=view", "dryer": false}, {"date": "2027-01-05", "tag": "고창", "kind": "hot", "title": "전북 고창군 인삼·특용작물 유통시설(건조기 포함) 마감", "sub": "신규 20억/개소(국30·지40·자30)·보완 3억/개소 · 읍면별 상이(아산 1/5~본청 1/14) · 본청 063-560-2532", "url": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&dataSid=840896&menuCd=DOM_000000107003000000", "dryer": true}, {"date": "2027-01-05", "tag": "부여", "kind": "hot", "title": "충남 부여군 인삼특용작물유통시설지원 마감", "sub": "신규 20억/개소(국30·지40·자30)·보완 3억/개소 · ~1/5 · 농업정책과 원예특작팀 041-830-2114", "url": "https://www.buyeo.go.kr/prog/gosiAncmt/gosi/kor/sub01_02_01/view.do?mngNo=2488650", "dryer": false}, {"date": "2027-01-05", "tag": "장흥해양", "kind": "sea", "title": "전남 장흥군 2027년 해양수산사업(44개 분야·151억) 마감", "sub": "가공유통 포함 · 12/7~1/5 · 읍면 행정복지센터 방문 접수", "url": "https://koaftv.tistory.com/1257", "dryer": false}, {"date": "2027-01-06", "tag": "전략작물", "kind": "std", "title": "농식품부 전략작물 관련 공모·접수 일정", "sub": "업체당 5천만~5억 · 국고 가루쌀 80%·밀 50% · ~1/6 12:00 · 061-931-0777", "url": "https://www.at.or.kr/article/apko364000/view.action?articleId=53693", "dryer": false}, {"date": "2027-01-06", "tag": "장수특작", "kind": "hot", "title": "전북 장수군 인삼·특용작물 유통시설 지원사업 마감", "sub": "신규 20억/개소(국30·지40·자30)·보완 3억/개소 · 12/21~1/6 · 계남면 063-350-1474", "url": "https://www.jangsu.go.kr/town/board/view.jangsu?boardId=BBS_0000025&dataSid=580842&paging=ok&startPage=3", "dryer": false}, {"date": "2027-01-08", "tag": "곡성", "kind": "std", "title": "전남 곡성군 원예·과수·특작 자체사업 마감", "sub": "7개 사업 총 10.78억(군비 50% 위주) · 12/21~1/8 · 읍면 산업팀", "url": "https://gokseong.go.kr/kr/board/view.do?bbsId=BBS_000000000000150&menuNo=102001001000&nttId=115394", "dryer": false}, {"date": "2027-01-08", "tag": "기능성", "kind": "std", "title": "식품 기능성평가 지원사업 마감", "sub": "단계별 연 4천만~1.2억(국고 40~50%) · 12/14~1/8 · 이메일 접수 · 063-219-9523", "url": "https://www.bizinfo.go.kr/", "dryer": false}, {"date": "2027-01-11", "tag": "괴산", "kind": "std", "title": "충북 괴산군 새기술보급 시범사업 접수 시작", "sub": "총 23.59억(23개 사업·96개소) · 1/11~1/29 · 사전교육 필수 · 043-830-2731~6", "url": "https://eminwon.goesan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=31524&subCheck=Y", "dryer": false}, {"date": "2027-01-14", "tag": "공동영농", "kind": "std", "title": "공동영농 지원사업 접수 마감", "sub": "개소당 30억(국50·지40·자10) · 12/31~1/14 · 50ha·25인 이상 법인/농협", "url": "https://www.jangsu.go.kr/town/board/view.jangsu?boardId=BBS_0000025&dataSid=580723&paging=ok&startPage=1", "dryer": false}, {"date": "2027-01-15", "tag": "산청", "kind": "hot", "title": "경남 산청군 농산물 건조기·저온저장고 지원 마감", "sub": "총 약 10억·보조 50% 최대 500만(법인 제외·목록집 필수) · 12/18~1/15 18:00 · 읍면 접수 · 055-970-6000", "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128465", "dryer": true}, {"date": "2027-01-15", "tag": "장수", "kind": "hot", "title": "전북 장수군 농가 맞춤형 농기계 지원 마감", "sub": "대당 최대 1,000만 원 · 12/16~1/15 · 읍면 산업팀 접수 · 063-350-2842", "url": "https://eminwon.jangsu.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=33497&subCheck=Y", "dryer": false}, {"date": "2027-01-15", "tag": "진주유통", "kind": "hot", "title": "경남 진주시 농산물 유통분야 지원사업(11개) 마감", "sub": "총 103.79억(유통활성화 최대 2억·시비 50%) · 12/28~1/15 · 방문/보탬e · 055-749-5621", "url": "https://jagm.kr/notices/bf1b0673-0d78-4dde-a8f3-1556f8218029", "dryer": false}, {"date": "2027-01-15", "tag": "의성", "kind": "hot", "title": "경북 의성군 · 2027년 농기계 보조사업 통합접수(11개) 마감", "sub": "12/28~1/15 · 농업기계목록집 기준 · 읍면사무소 방문 · 농업정책과 054-830-6114", "url": "https://usc.go.kr/ko/page.do?board_code=&cmd=2&mnu_uid=157&not_ancmt_mgt_no=41329&pageNo=1&srchColumn=&srchDept=&srchEDate=&srchKwd=&srchSDate=", "dryer": false}, {"date": "2027-01-15", "tag": "화성", "kind": "hot", "title": "경기 화성시 · 2027년 농업지원사업(시비) 원예농산물 시설장비 마감", "sub": "고추건조기 300만/대(보조 150만)·저온저장고 900만/대 · ~1/15 · 농업정책과 031-5189-1857", "url": "https://eminwon.hscity.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=154081&subCheck=Y", "dryer": true}, {"date": "2027-01-16", "tag": "안성", "kind": "std", "title": "경기 안성시 농촌지도 시범사업 접수 시작", "sub": "총 12.04억(25개 사업·29개소·보조 80% 위주) · 1/16~2/1 · 031-678-3050", "url": "https://www.anseong.go.kr/farm/bbs/view.do?bIdx=203783&mId=0404010000&ptIdx=16", "dryer": false}, {"date": "2027-01-18", "tag": "춘천", "kind": "hot", "title": "강원 춘천시 · 2027년 농업인 가공사업장 시설장비 개선사업 마감", "sub": "12/29~1/18 · HACCP 대상 품목 우선 · 춘천시농기센터 농업지원과 농촌자원팀 방문/등기 033-250-3768", "url": "https://eminwon.chuncheon.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=77611&subCheck=Y", "dryer": false}, {"date": "2027-01-19", "tag": "공주", "kind": "std", "title": "충남 공주시(기존납품) 농촌진흥 시범사업 마감", "sub": "총 4.24억(14개 사업·31개소·보조 3.12억) · 12/16~1/19 · 041-840-3503", "url": "https://www.gongju.go.kr/prog/saeolGosi/GOSI_03/sub04_03_03/view.do?notAncmtMgtNo=61324", "dryer": false}, {"date": "2027-01-19", "tag": "여수시범", "kind": "std", "title": "전남 여수시 농업기술보급 시범사업(20종·12.32억) 마감", "sub": "총 12.32억(20종·43개소) · 1/5~1/19 · 국비사업 사전교육 필수 · 061-659-4494", "url": "https://www.yeosu.go.kr/agr/notice/agr_notice?idx=586018&mode=view", "dryer": false}, {"date": "2027-01-20", "tag": "거제", "kind": "sea", "title": "경남 거제시 2027년 해양수산사업 마감", "sub": "총 152.6억(37개 사업) · 에너지절감장비 보조 60%(30억)·히트펌프 80% · 12/21~1/20 · 055-639-4271", "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128460", "dryer": false}, {"date": "2027-01-20", "tag": "용인", "kind": "std", "title": "경기 용인시 시범사업(농산물가공 포함) 마감", "sub": "약 25.55억(32개 사업·52개소) · 12/21~1/20 · 사전교육 필수 · 031-6193-1011", "url": "https://www.yongin.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1191&q_bbscttSn=20261219143727114", "dryer": false}, {"date": "2027-01-21", "tag": "해남", "kind": "hot", "title": "전남 해남군 · 2027년 농촌자원분야(가공·치유) 시범사업 마감", "sub": "1/4~1/21 · 가공업체·농업회사법인·창업(예정)자 · 해남군농기센터 방문/이메일(jnnnnni@korea.kr)", "url": "https://www.haenam.go.kr/atc/planweb/board/view.9is?boardUid=18e3368f7937254b017959027c0f1f53&contentUid=&dataUid=18e3368f5d542987015d63ee65c202ff&layoutUid=&nowPageNum=1&nttId=126751&pBoardId=BBSMSTR_000000000194", "dryer": false}, {"date": "2027-01-22", "tag": "구미", "kind": "std", "title": "경북 구미시 농업기술센터 시범사업 마감", "sub": "1/8~1/22 18:00 · 읍면동 상담소 방문 · 054-480-4212 (금액은 첨부 확인)", "url": "https://www.gumi.go.kr/portal/saeol/gosi/view.do?mid=0401040000&notAncmtMgtNo=75619", "dryer": false}, {"date": "2027-01-22", "tag": "군산", "kind": "std", "title": "전북 군산시 스마트원예분야 자체사업(6개·14.66억) 마감", "sub": "시비 50%/자부담 50% · 12/24~1/22 · 스마트원예계 063-454-2854", "url": "https://eminwon.gunsan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=74852&subCheck=Y", "dryer": false}, {"date": "2027-01-22", "tag": "장성보조", "kind": "std", "title": "전남 장성군(기존실적) 농업기술센터 보조사업(28개·가공 포함) 마감", "sub": "보조 30.67억 원(28개 사업) · 12/23~1/22 · 농기센터 소관팀 061-390-8459", "url": "https://koreanews.kr/post/t12840_gosi:30045", "dryer": false}, {"date": "2027-01-22", "tag": "냉매", "kind": "hot", "title": "기후에너지환경부 친환경 냉매사용기기 교체 마감", "sub": "중소 70%·중견 50%·기기별 최대 10억(예산 200억) · 12/21~1/22 18:00 · 1833-7134", "url": "https://www.keco.or.kr/web/lay1/bbs/S1T10C108/A/18/view.do?article_seq=101171", "dryer": false}, {"date": "2027-01-22", "tag": "장수건조", "kind": "hot", "title": "전북 장수군 과수원예 자체보조(농산물건조기·저온저장고) 마감", "sub": "건조기 300만/대 · 12/28~1/22 · 천천면 063-350-1421", "url": "https://www.jangsu.go.kr/town/board/view.jangsu?boardId=BBS_0000025&dataSid=580924&paging=ok&startPage=1", "dryer": true}, {"date": "2027-01-22", "tag": "곡성농기계", "kind": "hot", "title": "전남 곡성군 · 2027년 농업기계 지원사업(곡물건조기 포함) 마감", "sub": "곡물건조기 구입비 50%·한도 700만(공동이용 희망 농가) · 12/28~1/22 · 읍면 산업팀 · 061-363-2011", "url": "https://www.gokseong.go.kr/kr/board/view.do?bbsId=BBS_000000000000150&menuNo=102001001000&nttId=115562", "dryer": true}, {"date": "2027-01-22", "tag": "고창농기계", "kind": "hot", "title": "전북 고창군 · 2027년 중소형농기계 지원사업(고추건조기 포함) 마감", "sub": "목록집 중소형농기계 50% 보조 · 고추건조기는 관내 1,000㎡↑ 고추농가 · ~1/22 · 무장면 063-560-8217", "url": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000062&dataSid=841378&paging=ok&startPage=1", "dryer": true}, {"date": "2027-01-25", "tag": "부안", "kind": "std", "title": "전북 부안군 농업기술센터 농촌지도사업 마감", "sub": "총 30.73억(31개 사업·31개소·168대) · 12/24~1/25 18:00 · 063-580-3835", "url": "https://www.buan.go.kr/jbares/board/view.buan?boardId=BBS_0000147&dataSid=373784&menuCd=DOM_000000906001000000&paging=ok&startPage=1", "dryer": false}, {"date": "2027-01-25", "tag": "임실시범", "kind": "std", "title": "전북 임실군 농업기술센터 시범사업(41개) 마감", "sub": "총 32.55억 원(41개 사업) · 1/4~1/25 17:00 · 사전교육 필수 · 063-640-5014", "url": "https://eminwon.imsil.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=33704&subCheck=Y", "dryer": false}, {"date": "2027-01-28", "tag": "고성수산", "kind": "sea", "title": "🐟 경남 고성군 · 2027·2028년 해양수산사업 신청 공고 마감", "sub": "고성군 공고 제2026-2340호 · 12/29~1/28 · 고성군청 해양수산과 방문(남별관 1층) · 세부 37개 사업은 첨부 hwpx 확인(공식 링크 확인 대기)", "url": "https://goseongnews.kr/notice.aspx?id=330", "dryer": false}, {"date": "2027-01-29", "tag": "괴산", "kind": "std", "title": "충북 괴산군 새기술보급 시범사업 접수 마감", "sub": "총 23.59억(23개 사업·96개소) · 1/11~1/29 · 사전교육 필수 · 043-830-2731~6", "url": "https://eminwon.goesan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=31524&subCheck=Y", "dryer": false}, {"date": "2027-01-29", "tag": "충주시범", "kind": "std", "title": "충북 충주시 농업기술보급 시범사업 마감", "sub": "팀별 합산 48.08억(47개 사업·82개소) · 12/28~1/29 · 1인 1사업 · 043-850-3562", "url": "https://www.chungju.go.kr/cja/selectBbsNttView.do?bbsNo=130&integrDeptCode=&key=1059&nttNo=328929&pageIndex=1&searchCnd=all&searchCtgry=&searchKrwd=", "dryer": false}, {"date": "2027-01-29", "tag": "홍천", "kind": "std", "title": "강원 홍천군 농업기술센터 주요사업(53개) 마감", "sub": "총 75.44억(53개 사업·자부담 포함) · 1/4~1/29 · 방문·이메일 · 033-430-4152", "url": "https://www.hongcheon.go.kr/www/selectEminwonView.do?key=278&not_ancmt_mgt_no=56693&ofr_pageSize=10&pageIndex=1&pageUnit=10&searchCnd=all", "dryer": false}, {"date": "2027-01-29", "tag": "진천", "kind": "std", "title": "충북 진천군 농촌진흥 시범사업(27개·18.46억) 마감", "sub": "총 18.46억(27개 사업·43개소) · 1/11~1/29 · 043-539-7511~4", "url": "https://koreanews.kr/post/saeol_43750:47035", "dryer": false}, {"date": "2027-01-29", "tag": "제주", "kind": "std", "title": "제주도 · 2027년 농업기술보급 시범사업(43개) 마감", "sub": "1/4~1/29 18:00 · 관할 농기센터 방문·우편 · 제주도 농업기술원 기술지원조정과 064-760-7532", "url": "https://agri.jeju.go.kr/agri/index.htm", "dryer": false}, {"date": "2027-01-29", "tag": "안동", "kind": "std", "title": "경북 안동시 · 2027년 농촌진흥 시범사업 마감", "sub": "1/4~1/29 · 읍면동 농업인상담소 방문 · 안동시농기센터 영농지원과 054-840-5612", "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?isLinkage=Y&mId=0401020100&notAncmtMgtNo=66219", "dryer": false}, {"date": "2027-01-29", "tag": "금산", "kind": "std", "title": "충남 금산군 · 2027년 농업기술보급 시범사업 마감", "sub": "1/4~1/29 · 금산군농기센터 기술지원과 방문 제출", "url": "https://www.geumsan.go.kr/nongup/html/sub05/0501.html?GotoPage=1&code=nongup_0501&group_at=nongup_0501&menu_dvs_cd=0501&mode=V&no=2acfc0848e056816da0eef48f887f344&site_dvs_cd=nongup", "dryer": false}, {"date": "2027-01-29", "tag": "사하수산", "kind": "sea", "title": "🐟 부산 사하구 · 2026년 2차 수산식품 가공설비 지원사업 사업자 모집 마감", "sub": "수산가공품 생산 개인·법인(대기업 제외·자본금 자부담 이상) · 12/31~1/29 · 해양수산과 방문 051-220-4492", "url": "https://eminwon.saha.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=46998&subCheck=Y", "dryer": false}, {"date": "2027-01-31", "tag": "합천(미정)", "kind": "hot", "title": "[마감미정] 경남 합천군 농업기계화 맞춤형 지원(건조기 포함)", "sub": "보조 50%(소형500만/중형·시설 1,500~2,000만) · 목록집 등재 기종·고정형은 본인 토지 필요 · 2026.12~2027.1 · 055-930-4763", "url": "https://korea4u.kr/benefit/548000000106/", "dryer": true}, {"date": "2027-02-01", "tag": "안성", "kind": "std", "title": "경기 안성시 농촌지도 시범사업 접수 마감", "sub": "총 12.04억(25개 사업·29개소·보조 80% 위주) · 1/16~2/1 · 031-678-3050", "url": "https://www.anseong.go.kr/farm/bbs/view.do?bIdx=203783&mId=0404010000&ptIdx=16", "dryer": false}, {"date": "2027-02-05", "tag": "김제", "kind": "std", "title": "전북 김제시 · 2027년 농촌지원분야 시범사업(9개) 마감", "sub": "1/22~2/5 · 국고보조 사전교육 2시간 필수 · 김제 농기센터 2층 농촌지원과 063-540-4504", "url": "https://www.gimje.go.kr/agro/board/view.gimje?boardId=BBS_0000044&dataSid=379458&menuCd=DOM_000000903002000000&paging=ok&startPage=1", "dryer": false}, {"date": "2027-02-05", "tag": "김제", "kind": "std", "title": "전북 김제시 · 2027년 기술보급과 신기술 보급 시범사업(18개) 마감", "sub": "1/22~2/5 · 김제 농기센터 3층 기술보급과(특화작목 063-540-4338/4539 · 과수 4535)", "url": "https://www.gimje.go.kr/agro/board/view.gimje?boardId=BBS_0000044&dataSid=379473&menuCd=DOM_000000903002000000&paging=ok&startPage=1", "dryer": false}, {"date": "2027-02-05", "tag": "남해수산", "kind": "sea", "title": "🐟 경남 남해군 · 2028년 해양수산사업 및 2027년 추가선정분(37개 사업) 마감", "sub": "1/4~2/5 · 수협·어촌계·영어조합법인·어업인 · 남해군 해양발전과·수산자원과 (공식 URL 확인 대기)", "url": "https://newspim.com/news/view/20261229000648", "dryer": false}, {"date": "2027-02-10", "tag": "양평", "kind": "std", "title": "경기 양평군 농촌지도 시범사업(22개·28.19억, 가공 포함) 마감", "sub": "1/25~2/10 · 농기센터 농업경영과 031-770-3575", "url": "https://www.yp21.go.kr/ypatc/selectBbsNttList.do?bbsNo=370&key=3466", "dryer": false}, {"date": "2027-02-10", "tag": "강화", "kind": "std", "title": "인천 강화군 · 2027년 농업기술보급 시범(지원)사업 마감", "sub": "1/27~2/10 · 강화군농기센터 기술지원과 032-930-4150·4160·4180 (교동·삼산 상담소)", "url": "https://www.ganghwa.go.kr/agriculture/bbs/bbsMsgDetail.do?bcd=farm_notice&msg_seq=1052", "dryer": false}, {"date": "2027-02-19", "tag": "달성마늘", "kind": "hot", "title": "대구 달성군 · 2027년 마늘 저비용 가변형 건조시스템(송풍식 마늘건조기) 공모 마감", "sub": "25개소·개소 200만(보조 50%·100만) · ~2/19 18:00 · 10a↑ 마늘농가 · 농촌지도과 원예기술팀 053-668-3253", "url": "https://eminwon.dalseong.daegu.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=55226&subCheck=Y", "dryer": true}];
+  let curY = 2027, curM = 0; // 0 = Jan
+  let filter = 'all';
+  let query = '';
+  let selDate = null;
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+  function filteredEvents() {
+    const q = query.trim().toLowerCase();
+    return EVENTS.filter(e => {
+      if (filter === 'dryer' && !e.dryer) return false;
+      if (filter === 'sea' && e.kind !== 'sea') return false;
+      if (filter === 'hot' && e.kind === 'sea') return false;
+      if (q) {
+        const hay = (e.tag + ' ' + e.title + ' ' + e.sub + ' ' + e.date).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderCal() {
+    const list = filteredEvents();
+    const byDate = {};
+    list.forEach(e => {
+      (byDate[e.date] = byDate[e.date] || []).push(e);
+    });
+
+    document.getElementById('monthTitle').textContent = curY + '년 ' + (curM + 1) + '월';
+    const first = new Date(curY, curM, 1);
+    const startDow = first.getDay();
+    const daysInMonth = new Date(curY, curM + 1, 0).getDate();
+
+    const grid = document.getElementById('calGrid');
+    let html = '';
+    for (let i = 0; i < startDow; i++) html += '<div class="cell empty"></div>';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const ds = curY + '-' + String(curM + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      const items = byDate[ds] || [];
+      const dow = (startDow + d - 1) % 7;
+      const cls = ['cell'];
+      if (dow === 0) cls.push('sun');
+      if (dow === 6) cls.push('sat');
+      if (items.length) cls.push('has');
+      if (selDate === ds) cls.push('selected');
+      html += '<button class="' + cls.join(' ') + '" data-date="' + ds + '" type="button">';
+      html += '<span class="num">' + d + '</span>';
+      if (items.length) {
+        const firstIt = items[0];
+        const label = items.length > 1 ? firstIt.tag + ' +' + (items.length - 1) : firstIt.tag;
+        html += '<div class="dots"><span class="dot-tag' + (firstIt.kind === 'sea' ? ' sea' : '') + '">' + esc(label) + '</span></div>';
+      }
+      html += '</button>';
+    }
+    grid.innerHTML = html;
+    grid.querySelectorAll('.cell[data-date]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ds = btn.getAttribute('data-date');
+        selDate = (selDate === ds) ? null : ds;
+        renderCal();
+        renderList();
+      });
+    });
+  }
+
+  const CARD_ELS = Array.from(document.querySelectorAll('#listBody .item'));
+  const EMPTY_EL = document.getElementById('emptyMsg');
+
+  function renderList() {
+    const q = query.trim().toLowerCase();
+    const ym = curY + '-' + String(curM + 1).padStart(2, '0');
+    let shown = 0;
+
+    CARD_ELS.forEach((el, idx) => {
+      const e = EVENTS[idx];
+      let ok = true;
+      if (filter === 'dryer' && !e.dryer) ok = false;
+      if (filter === 'sea' && e.kind !== 'sea') ok = false;
+      if (filter === 'hot' && e.kind === 'sea') ok = false;
+      if (ok && q) {
+        const hay = (e.tag + ' ' + e.title + ' ' + e.sub + ' ' + e.date).toLowerCase();
+        if (!hay.includes(q)) ok = false;
+      }
+      if (ok) {
+        if (selDate) {
+          if (e.date !== selDate) ok = false;
+        } else if (!q) {
+          if (!e.date.startsWith(ym)) ok = false;
+        }
+      }
+      el.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+
+    const titleEl = document.getElementById('listTitle');
+    if (selDate) titleEl.textContent = selDate + ' 공고 (다시 누르면 해제)';
+    else if (q) titleEl.textContent = '"' + query.trim() + '" 검색 결과';
+    else titleEl.textContent = curY + '년 ' + (curM + 1) + '월 공고';
+
+    document.getElementById('listCount').textContent = shown + '건';
+    if (EMPTY_EL) EMPTY_EL.style.display = shown ? 'none' : '';
+  }
+
+  document.querySelectorAll('.chip[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      filter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.chip[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      selDate = null;
+      renderCal(); renderList();
+    });
+  });
+  document.getElementById('search').addEventListener('input', e => {
+    query = e.target.value;
+    selDate = null;
+    renderCal(); renderList();
+  });
+  document.getElementById('prevM').addEventListener('click', () => {
+    curM--; if (curM < 0) { curM = 11; curY--; }
+    selDate = null; renderCal(); renderList();
+  });
+  document.getElementById('nextM').addEventListener('click', () => {
+    curM++; if (curM > 11) { curM = 0; curY++; }
+    selDate = null; renderCal(); renderList();
+  });
+
+  renderCal();
+  renderList();
+})();
+</script>
+</body>
+</html>
