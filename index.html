@@ -56,33 +56,33 @@
     -webkit-font-smoothing: antialiased;
   }
   body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); overflow-x: hidden; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 16px 12px 24px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 10px 12px 24px; }
 
   header {
-    display: flex; align-items: center; gap: 12px;
+    display: flex; align-items: center; gap: 10px;
     background: var(--card); border: 2px solid var(--line);
-    border-radius: 20px; padding: 15px 16px; margin-bottom: 12px;
+    border-radius: 16px; padding: 9px 12px; margin-bottom: 8px;
   }
   .avatar {
-    width: 62px; height: 62px; border-radius: 16px;
+    width: 42px; height: 42px; border-radius: 12px;
     background: var(--butter); border: 2px solid var(--butter-border);
     object-fit: contain; padding: 3px; flex-shrink: 0;
   }
   header h1 {
     margin: 0; font-family: Jua, Pretendard, sans-serif;
-    font-size: 26px; font-weight: 400; letter-spacing: 0.01em; line-height: 1.18;
+    font-size: 19px; font-weight: 400; letter-spacing: 0.01em; line-height: 1.18;
     color: var(--ink);
   }
   header .sub {
-    margin: 4px 0 0; font-size: 15.5px; font-weight: 600;
-    color: var(--muted); line-height: 1.3;
+    margin: 2px 0 0; font-size: 12.5px; font-weight: 600;
+    color: var(--muted); line-height: 1.25;
   }
   .updated {
     margin-left: auto; text-align: center; flex-shrink: 0;
     background: var(--green-soft); color: var(--green);
     border: 1.5px solid var(--green);
-    font-size: 13px; font-weight: 800; padding: 6px 11px; border-radius: 999px;
-    line-height: 1.25;
+    font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+    line-height: 1.2; white-space: nowrap;
   }
 
   .banner {
@@ -102,14 +102,14 @@
   }
 
   .controls {
-    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-    margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    margin-bottom: 8px;
   }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips { display: flex; flex-wrap: nowrap; gap: 6px; flex-shrink: 0; }
   .chip {
-    min-height: 46px; padding: 0 18px; border-radius: 999px;
+    min-height: 44px; padding: 0 13px; border-radius: 999px;
     border: 2px solid var(--line); background: var(--card); color: var(--ink);
-    font-size: 16px; font-weight: 800; cursor: pointer;
+    font-size: 15px; font-weight: 800; cursor: pointer; white-space: nowrap;
   }
   .chip[aria-pressed="true"] {
     background: var(--green); border-color: var(--green); color: #fff;
@@ -121,9 +121,9 @@
     background: var(--sea); border-color: var(--sea); color: #fff;
   }
   .search {
-    flex: 1 1 200px; min-height: 46px; padding: 0 15px;
+    flex: 1 1 90px; min-width: 0; min-height: 44px; padding: 0 13px;
     border-radius: 999px; border: 2px solid var(--line);
-    background: var(--card); color: var(--ink); font-size: 16px; font-weight: 600;
+    background: var(--card); color: var(--ink); font-size: 15px; font-weight: 600;
     outline: none;
   }
   .search::placeholder { color: var(--muted); font-weight: 500; }
@@ -134,27 +134,27 @@
   }
   .month-bar {
     display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 12px;
+    margin-bottom: 4px;
   }
   .month-title {
-    font-family: Jua, Pretendard, sans-serif; font-size: 24px; font-weight: 400; color: var(--ink);
+    font-family: Jua, Pretendard, sans-serif; font-size: 21px; font-weight: 400; color: var(--ink);
   }
   .nav-btn {
-    min-width: 48px; min-height: 46px; border-radius: 12px;
+    min-width: 42px; min-height: 40px; border-radius: 10px;
     border: 2px solid var(--line); background: var(--bg); color: var(--ink);
-    font-size: 20px; font-weight: 900; cursor: pointer;
+    font-size: 18px; font-weight: 900; cursor: pointer;
   }
   .dow {
     display: grid; grid-template-columns: repeat(7, 1fr);
-    text-align: center; font-size: 15px; font-weight: 800;
-    color: var(--muted); margin-bottom: 8px;
+    text-align: center; font-size: 14px; font-weight: 800;
+    color: var(--muted); margin-bottom: 4px;
   }
   .dow span:first-child { color: var(--dryer); }
   .dow span:last-child { color: var(--sea); }
 
   .card {
     background: var(--card); border: 2px solid var(--line);
-    border-radius: var(--radius); padding: 12px; margin-bottom: 14px;
+    border-radius: var(--radius); padding: 10px; margin-bottom: 10px;
     overflow: hidden;
   }
   .grid {
@@ -233,14 +233,14 @@
   }
   footer a { color: var(--green); font-weight: 800; text-decoration: none; }
   .follow {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
     background: var(--green-soft); border: 2px solid var(--green);
-    border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px;
-    color: var(--ink); text-decoration: none; min-height: 50px;
-    font-size: 15.5px; font-weight: 700; line-height: 1.45;
+    border-radius: 12px; padding: 6px 12px; margin-bottom: 10px;
+    color: var(--ink); text-decoration: none; min-height: 38px;
+    font-size: 13.5px; font-weight: 700; line-height: 1.3;
   }
-  .follow strong { color: var(--green); font-weight: 900; margin-left: 4px; }
-  .follow .go { flex-shrink: 0; font-size: 15px; font-weight: 900; color: var(--green); white-space: nowrap; }
+  .follow strong { color: var(--green); font-weight: 900; }
+  .follow .go { flex-shrink: 0; font-size: 13.5px; font-weight: 900; color: var(--green); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -248,21 +248,11 @@
   <header>
     <img class="avatar" src="kong-avatar.png" alt="정책콩">
     <div>
-      <h1>농수산 정부지원 알리미 달력</h1>
-      <p class="sub">놓치면 아까운 농·수산 공고 한눈에!</p>
+      <h1>농수산 정부지원 달력</h1>
+      <p class="sub">매일 아침 업뎃 · 날짜를 누르면 그날 공고만</p>
     </div>
     <div class="updated">1/1 기준<br>90건</div>
   </header>
-
-  <div class="banner">
-    <strong>매일 아침</strong> 새 농·수산 보조사업 공고를 정리해 올립니다.<br>
-    날짜를 누르면 그날 마감·접수 공고만 쏙 골라 볼 수 있어요.
-  </div>
-
-  <a class="follow" href="https://www.instagram.com/policykong.note/" target="_blank" rel="noopener noreferrer">
-    <span>더 많은 농수산 관련 정보가 궁금하시다면<strong>정책콩 팔로우</strong></span>
-    <span class="go">인스타 →</span>
-  </a>
 
   <div class="controls">
     <div class="chips" role="group" aria-label="공고 필터">
@@ -270,7 +260,7 @@
       <button class="chip" data-filter="hot" aria-pressed="false">농업</button>
       <button class="chip" data-filter="sea" aria-pressed="false">수산</button>
     </div>
-    <input class="search" id="search" type="search" placeholder="지역·키워드 검색 (예: 김제, 제주)">
+    <input class="search" id="search" type="search" placeholder="지역·키워드 검색">
   </div>
 
   <section class="card" aria-label="월간 달력">
@@ -284,6 +274,11 @@
     </div>
     <div class="grid" id="calGrid"></div>
   </section>
+
+  <a class="follow" href="https://www.instagram.com/policykong.note/" target="_blank" rel="noopener noreferrer">
+    <span>농수산 새 공고 소식은 <strong>정책콩 인스타</strong></span>
+    <span class="go">@policykong.note →</span>
+  </a>
 
   <section class="card" aria-label="공고 목록">
     <div class="list-head">
@@ -350,10 +345,8 @@
   </section>
 
   <div class="save-tip">
-    <strong>📌 저장해 두고 편하게 보는 법</strong><br>
-    · <strong>갤럭시(삼성):</strong> 인터넷으로 열기 → 오른쪽 아래 <strong>≡</strong>(또는 위 <strong>⋮</strong>) → <strong>현재 페이지 추가 → 홈 화면</strong> → <strong>추가</strong><br>
-    · <strong>아이폰(사파리):</strong> 아래 가운데 <strong>공유(네모+위 화살표)</strong> → <strong>홈 화면에 추가</strong> → 오른쪽 위 <strong>추가</strong><br>
-    · <strong>제일 쉬운 법(카톡):</strong> 링크를 <strong>나와의 채팅</strong>에 붙여 두고 필요할 때 톡 누르면, <strong>매일 아침 업뎃된 최신 달력</strong>이 바로 열려요!
+    <strong>📌 홈 화면 저장:</strong> 갤럭시 <strong>≡ → 현재 페이지 추가 → 홈 화면</strong> · 아이폰 <strong>공유 → 홈 화면에 추가</strong><br>
+    <strong>💬 제일 쉬운 법:</strong> 카톡 <strong>나와의 채팅</strong>에 링크를 두고 필요할 때 톡 누르기
   </div>
 
   <footer>
